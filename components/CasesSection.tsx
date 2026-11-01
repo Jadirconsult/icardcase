@@ -77,7 +77,7 @@ export function CasesSection() {
             <Reveal key={c.href} variant="rise" delay={Math.min(i * 80, 400)}>
               <Link
                 href={c.href}
-                className="group surface-card card-glow relative block h-full overflow-hidden p-7 lg:p-8 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02]"
+                className="group surface-card card-glow relative block h-full p-7 lg:p-8 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
                 {/* edge highlight */}
                 <div className="edge-highlight absolute inset-0 rounded-xl" aria-hidden="true" />

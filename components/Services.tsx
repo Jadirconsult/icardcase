@@ -63,18 +63,18 @@ export function Services() {
         </div>
 
         {/* Cards */}
-        <ul className="grid grid-cols-1 gap-px bg-hairline border border-hairline rounded-xl overflow-hidden sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid grid-cols-1 gap-px bg-hairline border border-hairline rounded-xl sm:grid-cols-2 lg:grid-cols-5">
           {services.map((service, index) => (
             <Reveal
               key={service.title}
               as="li"
               variant="rise"
-              delay={Math.min(index * 80, 400)}
+              delay={index * 150}
               className="relative group bg-canvas"
             >
               <Link
                 href={service.href}
-                className="surface-card card-glow relative block h-full p-7 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02]"
+                className="surface-card card-glow relative block h-full p-7 transition-all duration-700 ease-out hover:-translate-y-3 hover:shadow-[0_0_30px_rgba(37,99,235,0.6)] hover:border-accent"
               >
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"

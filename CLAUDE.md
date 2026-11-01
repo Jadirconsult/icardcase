@@ -112,3 +112,13 @@ Tipos em uso: `feat`, `fix`, `chore`, `perf`, `seo`, `docs`, `refactor`. Escopos
 - Nunca reintroduzir `fail-open` em rate-limit ou cron, nem CORS `*` em `/api/*` (decisões de segurança deliberadas — ver ARCHITECTURE.md § Decisões).
 - Nunca inventar API, prop ou função que você não verificou que existe.
 - Nunca sugerir hospedagem PHP/FTP: o site é Next.js SSR, deploy só em Vercel.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

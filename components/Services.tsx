@@ -69,12 +69,12 @@ export function Services() {
               key={service.title}
               as="li"
               variant="rise"
-              delay={index * 90}
+              delay={Math.min(index * 80, 400)}
               className="relative group bg-canvas"
             >
               <Link
                 href={service.href}
-                className="card-glow relative block h-full p-7 transition-colors duration-500 hover:bg-surface-1"
+                className="surface-card card-glow relative block h-full p-7 transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.02]"
               >
                 <div
                   className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"

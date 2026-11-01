@@ -51,8 +51,8 @@ export function Differentials() {
           {/* Coluna pontos — 7/12 */}
           <ul className="lg:col-span-7 space-y-px border-t border-hairline">
             {points.map((p, i) => (
-              <Reveal key={p.title} as="li" delay={i * 120} className="group relative">
-                <div className="flex gap-6 py-8 border-b border-hairline transition-colors duration-300 group-hover:border-hairline-strong">
+              <Reveal key={p.title} as="li" delay={Math.min(i * 80, 400)} className="group relative">
+                <div className="flex gap-6 py-8 border-b border-hairline transition-all duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-hairline-strong group-hover:translate-x-1">
                   {/* Número editorial mono */}
                   <span className="flex-shrink-0 font-mono text-xs tracking-[0.1em] text-ink-tertiary pt-2 transition-colors duration-300 group-hover:text-accent-text">
                     {p.num}

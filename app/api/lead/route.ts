@@ -10,16 +10,21 @@
  * 5. Audit log automático (trigger Postgres)
  * 6. Notificação por e-mail (SMTP) — falha silenciosa
  */
-import { NextResponse, type NextRequest } from 'next/server'
+import { type NextRequest } from 'next/server'
 import { waitUntil } from '@vercel/functions'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { leadSchema, sanitizeText } from '@/lib/validation'
 import { leadFormRateLimit, checkRateLimit, getClientIp, maskIp } from '@/lib/rate-limit'
 import { notifyLeadViaEmail } from '@/lib/notify'
 import { isAllowedOrigin } from '@/lib/origin'
+import { corsJson, corsPreflight } from '@/lib/cors'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
+
+export async function OPTIONS(request: NextRequest) {
+  return corsPreflight(request)
+}
 
 /** `application/json` com ou sem parâmetros (`; charset=utf-8`). */
 function isJsonContentType(request: NextRequest): boolean {
@@ -34,20 +39,20 @@ export async function POST(request: NextRequest) {
   // chamador o que faltou.
   if (!isAllowedOrigin(request)) {
     console.warn('[Lead] Origem recusada:', { ip: maskIp(ip) })
-    return NextResponse.json({ ok: false, error: 'Requisição recusada' }, { status: 403 })
+    return corsJson(request, { ok: false, error: 'Requisição recusada' }, { status: 403 })
   }
 
   // 0b. CONTENT-TYPE — só JSON. Um <form> HTML de outro site só consegue mandar
   // text/plain, urlencoded ou multipart sem preflight; exigir JSON fecha esse
   // vetor de CSRF mesmo que o Origin seja forjado/omitido.
   if (!isJsonContentType(request)) {
-    return NextResponse.json({ ok: false, error: 'Content-Type não suportado' }, { status: 415 })
+    return corsJson(request, { ok: false, error: 'Content-Type não suportado' }, { status: 415 })
   }
 
   // 1. RATE LIMIT
   const rateCheck = await checkRateLimit(leadFormRateLimit, ip)
   if (!rateCheck.allowed) {
-    return NextResponse.json(
+    return corsJson(request,
       { ok: false, error: 'Muitas tentativas. Tente novamente em alguns minutos.', retryAfter: rateCheck.reset },
       { status: 429, headers: { 'Retry-After': String(Math.ceil((rateCheck.reset - Date.now()) / 1000)) } }
     )
@@ -56,11 +61,11 @@ export async function POST(request: NextRequest) {
   // 2. PARSE + VALIDATE
   let body: unknown
   try { body = await request.json() }
-  catch { return NextResponse.json({ ok: false, error: 'Payload inválido' }, { status: 400 }) }
+  catch { return corsJson(request, { ok: false, error: 'Payload inválido' }, { status: 400 }) }
 
   const parsed = leadSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json(
+    return corsJson(request,
       { ok: false, error: 'Dados inválidos', issues: parsed.error.flatten().fieldErrors },
       { status: 400 }
     )
@@ -72,7 +77,7 @@ export async function POST(request: NextRequest) {
   // Retornar um UUID realista pra simular insert OK, mas sem gravar nada.
   if (data.website && data.website.length > 0) {
     console.warn('[Lead] Honeypot:', { ip: maskIp(ip), website: data.website.substring(0, 50) })
-    return NextResponse.json(
+    return corsJson(request,
       { ok: true, id: crypto.randomUUID(), message: 'Recebemos seu contato.' },
       { status: 200 },
     )
@@ -115,7 +120,7 @@ export async function POST(request: NextRequest) {
   if (error || !inserted) {
     // Log com IP mascarado e código do erro Postgres (sem expor schema).
     console.error('[Lead] Erro insert:', { ip: maskIp(ip), code: error?.code ?? 'unknown' })
-    return NextResponse.json(
+    return corsJson(request,
       { ok: false, error: 'Erro ao registrar. Tente o WhatsApp direto.' },
       { status: 500 }
     )
@@ -140,12 +145,12 @@ export async function POST(request: NextRequest) {
     }).catch(err => console.error('[Lead] Notif email:', err))
   )
 
-  return NextResponse.json(
+  return corsJson(request,
     { ok: true, id: inserted.id, message: 'Recebemos seu contato. Retornaremos via WhatsApp em até 4 horas úteis.' },
     { status: 200 }
   )
 }
 
-export async function GET() {
-  return NextResponse.json({ ok: false, error: 'Method not allowed' }, { status: 405 })
+export async function GET(request: NextRequest) {
+  return corsJson(request, { ok: false, error: 'Method not allowed' }, { status: 405 })
 }

@@ -1,10 +1,10 @@
 /**
  * Validação de Origin/Referer para os POST públicos (/api/lead, /api/whatsapp-click).
  *
- * A API é same-origin e não concede CORS a ninguém (ver next.config.mjs). Isso
- * impede o NAVEGADOR de ler a resposta cross-site, mas não impede o POST de
- * chegar — um <form> ou fetch no-cors de outro site ainda dispara a rota. Aqui
- * a rota recusa quem não vem dos próprios domínios.
+ * A API concede CORS só aos domínios próprios (ver lib/cors.ts): o site
+ * estático no cPanel faz POST cross-origin para a API na Vercel, e o
+ * navegador precisa ler a resposta. Outro site não recebe o header CORS.
+ * Aqui a rota recusa quem não vem dos próprios domínios.
  *
  * Não é autenticação: cliente fora do navegador (curl, bot) forja os headers.
  * O objetivo é cortar ruído trivial e CSRF; o rate-limit segue sendo a defesa

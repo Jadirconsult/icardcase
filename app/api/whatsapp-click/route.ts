@@ -1,37 +1,42 @@
 /**
  * POST /api/whatsapp-click — telemetria de cliques no WhatsApp
  */
-import { NextResponse, type NextRequest } from 'next/server'
+import { type NextRequest } from 'next/server'
 import { waitUntil } from '@vercel/functions'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { whatsappClickSchema, sanitizeText } from '@/lib/validation'
 import { whatsappClickRateLimit, checkRateLimit, getClientIp, maskIp } from '@/lib/rate-limit'
 import { isAllowedOrigin } from '@/lib/origin'
+import { corsJson, corsPreflight } from '@/lib/cors'
 
 export const runtime = 'nodejs'
+
+export async function OPTIONS(request: NextRequest) {
+  return corsPreflight(request)
+}
 
 export async function POST(request: NextRequest) {
   // 1. ORIGIN — filtra ruído trivial de botnet com Origin/Referer alheios
   if (!isAllowedOrigin(request)) {
-    return NextResponse.json({ ok: false }, { status: 403 })
+    return corsJson(request, { ok: false }, { status: 403 })
   }
 
   // 2. RATE LIMIT
   const ip = getClientIp(request)
   const rateCheck = await checkRateLimit(whatsappClickRateLimit, ip)
-  if (!rateCheck.allowed) return NextResponse.json({ ok: false }, { status: 429 })
+  if (!rateCheck.allowed) return corsJson(request, { ok: false }, { status: 429 })
 
   // 3. PARSE + VALIDATE
   let body: unknown
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json({ ok: false }, { status: 400 })
+    return corsJson(request, { ok: false }, { status: 400 })
   }
 
   const parsed = whatsappClickSchema.safeParse(body)
-  if (!parsed.success) return NextResponse.json({ ok: false }, { status: 400 })
+  if (!parsed.success) return corsJson(request, { ok: false }, { status: 400 })
 
   // 4. INSERT (silencioso se Supabase não estiver configurado em dev)
   let supabase: SupabaseClient
@@ -43,7 +48,7 @@ export async function POST(request: NextRequest) {
     } else {
       console.error('[WA Click] Supabase não configurado em produção')
     }
-    return NextResponse.json({ ok: true }, { status: 200 })
+    return corsJson(request, { ok: true }, { status: 200 })
   }
 
   // waitUntil: a gravação era disparada solta (sem await). A Vercel congela a
@@ -73,5 +78,5 @@ export async function POST(request: NextRequest) {
 
   waitUntil(recordClick())
 
-  return NextResponse.json({ ok: true }, { status: 200 })
+  return corsJson(request, { ok: true }, { status: 200 })
 }

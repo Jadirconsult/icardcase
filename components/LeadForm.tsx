@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { apiUrl } from '@/lib/api-url'
 import { trackLeadConversion, trackLeadError } from '@/lib/analytics'
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error'
@@ -160,7 +161,7 @@ export function LeadForm() {
     setFieldErrors({})
 
     try {
-      const response = await fetch('/api/lead', {
+      const response = await fetch(apiUrl('/api/lead'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, ...utms }),

@@ -2,6 +2,7 @@
 
 import { useCallback, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { apiUrl } from '@/lib/api-url'
 import { buildWhatsAppUrl } from '@/lib/constants'
 
 // 'unstyled': sem classe .btn-* — para CTAs com layout próprio (ex.: card de
@@ -29,7 +30,7 @@ export function WhatsAppButton({
     const utm_source = new URLSearchParams(window.location.search).get('utm_source') ?? ''
     const utm_campaign = new URLSearchParams(window.location.search).get('utm_campaign') ?? ''
 
-    fetch('/api/whatsapp-click', {
+    fetch(apiUrl('/api/whatsapp-click'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ origem, utm_source, utm_campaign }),

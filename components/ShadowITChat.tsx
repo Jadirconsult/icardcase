@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Send, ShieldAlert, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { apiUrl } from '@/lib/api-url'
 import { trackLeadConversion, trackLeadError } from '@/lib/analytics'
 
 /**
@@ -313,7 +314,7 @@ export function ShadowITChat() {
     ].join('\n')
 
     try {
-      const response = await fetch('/api/lead', {
+      const response = await fetch(apiUrl('/api/lead'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

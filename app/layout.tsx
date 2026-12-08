@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { BackToTop } from '@/components/BackToTop'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ConditionalChrome } from '@/components/ConditionalChrome'
 import { GoogleTag } from '@/components/GoogleTag'
@@ -137,6 +138,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <WhatsAppButton origem="float_button" variant="float">
             <span className="sr-only">WhatsApp</span>
           </WhatsAppButton>
+          <BackToTop />
         </ConditionalChrome>
         {/* Google tag (Ads) + conversão de clique WhatsApp — só renderiza
             com NEXT_PUBLIC_GOOGLE_ADS_ID / _WHATSAPP_LABEL configuradas */}

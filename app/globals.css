@@ -334,17 +334,25 @@
   /* ─── Reveal (components/Reveal.tsx) ─────────────────────────────── */
   /* Estado base = visível. Só `data-reveal="pending"` (posto pelo client,
      para o que está abaixo da dobra) esconde. Sem JS, nada some. */
-  .reveal[data-reveal='pending'] {
-    opacity: 0;
-    transform: translate3d(0, 1rem, 0);
-  }
-  .reveal-rise[data-reveal='pending'] {
-    transform: translate3d(0, 2.5rem, 0) scale(0.97);
-  }
-  .reveal[data-reveal='shown'] {
+  /* Transição na base: sem ela, a mudança pending→shown não anima (browser
+     não tem estado 'from' com transition presente). */
+  .reveal {
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
       transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-reveal='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+    /* esconder ao carregar deve ser instantâneo (sem fade-out na dobra) */
+    transition: none;
+  }
+  .reveal-rise[data-reveal='pending'] {
+    transform: translate3d(0, 2.5rem, 0) scale(0.97);
+    transition: none;
+  }
+  .reveal[data-reveal='shown'] {
     transition-delay: var(--reveal-delay, 0ms);
   }
 

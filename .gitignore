@@ -46,7 +46,9 @@ psi-*.json
 .vercel
 
 # Saida local do skill Impeccable (snapshot de critique + cache do hook)
-.impeccable/
+.impeccable/*
+# config.local.json do hook impeccable vai ao repo: mantém ignore do .hero-grid
+!.impeccable/config.local.json
 
 # Prints e logs do Playwright MCP (podem conter dados de contas)
 /.playwright-mcp

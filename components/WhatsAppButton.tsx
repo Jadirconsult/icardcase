@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, type ReactNode } from 'react'
+import { useCallback, useRef, type ReactNode, type MouseEvent } from 'react'
 import { cn } from '@/lib/utils'
 import { buildWhatsAppUrl } from '@/lib/constants'
 
@@ -24,6 +24,24 @@ export function WhatsAppButton({
   children,
 }: WhatsAppButtonProps) {
   const href = buildWhatsAppUrl(message)
+  const ref = useRef<HTMLAnchorElement>(null)
+
+  const onMouseMove = useCallback((e: MouseEvent<HTMLAnchorElement>) => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const r = el.getBoundingClientRect()
+    const x = ((e.clientX - (r.left + r.width / 2)) / r.width) * 6
+    const y = ((e.clientY - (r.top + r.height / 2)) / r.height) * 6
+    el.style.setProperty('--m-x', `${Math.max(-6, Math.min(6, x)).toFixed(1)}px`)
+    el.style.setProperty('--m-y', `${Math.max(-6, Math.min(6, y)).toFixed(1)}px`)
+  }, [])
+
+  const onMouseLeave = useCallback(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.removeProperty('--m-x')
+    el.style.removeProperty('--m-y')
+  }, [])
 
   const handleClick = useCallback(() => {
     const utm_source = new URLSearchParams(window.location.search).get('utm_source') ?? ''
@@ -61,11 +79,14 @@ export function WhatsAppButton({
   const base = variant === 'primary' ? 'btn-primary' : variant === 'ghost-dark' ? 'btn-ghost-dark' : undefined
   return (
     <a
+      ref={ref}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className={cn(base, className)}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+      className={cn('magnetic', base, className)}
     >
       {children}
     </a>

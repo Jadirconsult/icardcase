@@ -2,6 +2,7 @@ import { AnimatedCounter } from '@/components/AnimatedCounter'
 import { yearsInBusiness } from '@/lib/constants'
 import { HeroBackdrop } from '@/components/HeroBackdrop'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
+import { Magnetic } from '@/components/Magnetic'
 
 const stats = [
   { to: yearsInBusiness(), decimals: 0, suffix: '', unit: 'anos', label: 'no mercado de TI brasileiro' },
@@ -79,8 +80,9 @@ export function Hero() {
               <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </WhatsAppButton>
-          <a href="#solucoes" className="btn-secondary group">
-            Ver nossa abordagem
+          <Magnetic>
+            <a href="#solucoes" className="btn-secondary group">
+              Ver nossa abordagem
             <svg
               width="14"
               height="14"
@@ -94,6 +96,7 @@ export function Hero() {
               <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          </Magnetic>
         </div>
 
         {/* Stats bar — Linear-style com hairline + mono labels */}

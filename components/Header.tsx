@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Logo } from './Logo'
 import { buildWhatsAppUrl } from '@/lib/constants'
 import { cn } from '@/lib/utils'
+import { Magnetic } from './Magnetic'
 
 const nav = [
   { label: 'Soluções', href: '/#solucoes' },
@@ -78,6 +79,7 @@ export function Header() {
           >
             Contato
           </Link>
+          <Magnetic>
           <a
             href={buildWhatsAppUrl()}
             target="_blank"
@@ -97,6 +99,7 @@ export function Header() {
               <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          </Magnetic>
         </div>
 
         {/* 44×44 (h-11 w-11): antes era p-2 + ícone 22px = 38px de alvo */}

@@ -30,7 +30,8 @@ export function Footer() {
 
   return (
     <footer className="relative bg-canvas border-t border-hairline">
-      <div className="container-content py-16 lg:py-20">
+      {/* pb-28: respiro para os floats (WhatsApp/BackToTop) não cobrirem os links do rodapé no celular */}
+      <div className="container-content pt-16 pb-28 lg:pt-20 lg:pb-28">
         {/* Top: logo + tagline */}
         <div className="grid gap-14 lg:grid-cols-12 mb-16">
           <div className="lg:col-span-4">
@@ -165,7 +166,7 @@ export function Footer() {
           </p>
           <ul className="flex gap-6 text-xs">
             <li><Link href="/politica-privacidade" className="text-ink-tertiary hover:text-ink-muted transition-colors">Política de Privacidade</Link></li>
-            <li><Link href="/politica-privacidade" className="text-ink-tertiary hover:text-ink-muted transition-colors">LGPD</Link></li>
+            <li><Link href="/termos-de-uso" className="text-ink-tertiary hover:text-ink-muted transition-colors">Termos de Uso</Link></li>
           </ul>
         </div>
       </div>

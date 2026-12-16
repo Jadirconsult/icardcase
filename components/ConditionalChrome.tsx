@@ -9,12 +9,24 @@ import { usePathname } from 'next/navigation'
  * do funil pago.
  *
  * Para criar nova landing isolada, basta adicionar o prefixo aqui.
+ *
+ * `hideOn`: prefixos adicionais só para este bloco. Ex.: o float do
+ * WhatsApp some em /contato, onde ele cobria o campo de WhatsApp do
+ * formulário no celular — e a página já tem botão próprio de WhatsApp.
  */
 const CHROMELESS_PREFIXES = ['/raio-x-de-ti', '/shadow-it']
 
-export function ConditionalChrome({ children }: { children: React.ReactNode }) {
+export function ConditionalChrome({
+  children,
+  hideOn = [],
+}: {
+  children: React.ReactNode
+  hideOn?: string[]
+}) {
   const pathname = usePathname()
-  const chromeless = CHROMELESS_PREFIXES.some((p) => pathname?.startsWith(p))
+  const chromeless = [...CHROMELESS_PREFIXES, ...hideOn].some((p) =>
+    pathname?.startsWith(p),
+  )
   if (chromeless) return null
   return <>{children}</>
 }

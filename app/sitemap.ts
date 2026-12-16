@@ -42,10 +42,12 @@ const routes: RouteEntry[] = [
   // diagnóstico por conversa no lugar do formulário.
   { url: '/shadow-it', priority: 0.9, changeFrequency: 'monthly', lastModified: '2026-09-04' },
   // Auditoria 09/2026: as três entradas legais aqui apontavam para 404.
-  // A rota real é /politica-privacidade (sem o "de"); /termos-de-uso e /lgpd
-  // nunca existiram em app/. Declarar 404 no sitemap gasta orçamento de
-  // rastreio e deixava a política real fora do índice.
+  // A rota real é /politica-privacidade (sem o "de"); /lgpd nunca existiu
+  // em app/. Declarar 404 no sitemap gasta orçamento de rastreio e deixava
+  // a política real fora do índice. /termos-de-uso passou a existir em
+  // 12/2026 e entra aqui junto.
   { url: '/politica-privacidade', priority: 0.3, changeFrequency: 'yearly', lastModified: '2026-09-03' },
+  { url: '/termos-de-uso', priority: 0.3, changeFrequency: 'yearly', lastModified: '2026-12-15' },
   { url: '/abordagem', priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-09-03' },
 ]
 

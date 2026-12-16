@@ -1,0 +1,22 @@
+# Icardcase
+
+> Boutique de tecnologia brasileira, desde 2011, com atendimento nacional e base em Niterói/RJ. Desenvolvimento de sistemas web e mobile sob medida, infraestrutura e redes, suporte técnico, segurança e backup (LGPD) e consultoria em TI. Atendimento direto com o CEO, sem call center e sem terceirização.
+
+## Serviços
+
+- [Desenvolvimento de Sistemas](https://www.icardcase.com.br/desenvolvimento-de-sistemas): sistemas web sob medida, ERPs, plataformas multi-tenant, integração SEFAZ e automação de processos.
+- [Desenvolvimento Mobile](https://www.icardcase.com.br/desenvolvimento-mobile): aplicativos mobile sob medida.
+- [Infraestrutura de TI](https://www.icardcase.com.br/infraestrutura-de-ti): servidores, redes corporativas, virtualização e cloud híbrida.
+- [Segurança e LGPD](https://www.icardcase.com.br/seguranca-lgpd): segurança aplicada, backup e conformidade com a LGPD.
+- [Consultoria em TI](https://www.icardcase.com.br/consultoria-ti): avaliação técnica, escolha de stack e modernização de legado.
+- [Raio-X de TI](https://www.icardcase.com.br/raio-x-de-ti): diagnóstico da exposição e dos riscos de TI da empresa.
+- [Shadow IT](https://www.icardcase.com.br/shadow-it): diagnóstico de ferramentas e dados fora do controle da empresa.
+
+## Empresa
+
+- [Sobre](https://www.icardcase.com.br/sobre): história e posicionamento da Icardcase.
+- [Cases](https://www.icardcase.com.br/cases): projetos entregues.
+- [Insights](https://www.icardcase.com.br/insights): artigos técnicos.
+- [Contato](https://www.icardcase.com.br/contato): WhatsApp +55 (21) 98878-5170 e contatos@icardcase.com.br, segunda a sexta, 09:00–18:00.
+- [Política de Privacidade](https://www.icardcase.com.br/politica-privacidade): tratamento de dados pessoais conforme a LGPD.
+- [Termos de Uso](https://www.icardcase.com.br/termos-de-uso): condições de uso do site.

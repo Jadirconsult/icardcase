@@ -135,9 +135,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <ConditionalChrome>
           <Footer />
+        </ConditionalChrome>
+        {/* Float some em /contato: cobria o campo de WhatsApp do formulário
+            no celular, e a página já tem botão próprio de WhatsApp. */}
+        <ConditionalChrome hideOn={['/contato']}>
           <WhatsAppButton origem="float_button" variant="float">
             <span className="sr-only">WhatsApp</span>
           </WhatsAppButton>
+        </ConditionalChrome>
+        <ConditionalChrome>
           <BackToTop />
         </ConditionalChrome>
         {/* Google tag (Ads) + conversão de clique WhatsApp — só renderiza

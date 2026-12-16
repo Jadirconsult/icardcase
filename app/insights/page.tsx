@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { POSTS, postReadingTime } from '@/lib/insights'
 import { buildMetadata } from '@/lib/seo'
+import { WhatsAppButton } from '@/components/WhatsAppButton'
 
 export const metadata: Metadata = buildMetadata({
   title: 'Insights de tecnologia, fiscal e LGPD',
@@ -81,6 +82,25 @@ export default function InsightsPage() {
             </li>
           ))}
         </ul>
+
+        {/* CTA de conversão: a listagem era a página sem chamada própria
+            (só float + rodapé). Os artigos já têm FinalCTA. */}
+        <div className="surface-card mt-14 p-8 sm:p-10">
+          <p className="section-kicker">Próximo passo</p>
+          <h2 className="mt-4 text-headline text-ink max-w-[40ch]">
+            Algum desses temas é um problema na sua empresa hoje?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-muted max-w-[58ch]">
+            Manda mensagem direto no WhatsApp. Em até{' '}
+            <span className="text-ink">4 horas úteis</span>, o próprio Jadir Luiz
+            responde — sem bot, sem call center.
+          </p>
+          <div className="mt-6">
+            <WhatsAppButton origem="insights_lista" variant="primary">
+              Conversar no WhatsApp
+            </WhatsAppButton>
+          </div>
+        </div>
       </div>
     </section>
   )

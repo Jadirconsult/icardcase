@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { COMPANY, buildWhatsAppUrl } from '@/lib/constants'
-import { LeadForm } from '@/components/LeadForm'
+import { LeadFlow } from '@/components/LeadFlow'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = buildMetadata({
@@ -18,16 +18,16 @@ export default function ContatoPage() {
           <p className="section-kicker">CONTATO</p>
           <h1 className="mt-2 text-display-md text-ink">Vamos conversar.</h1>
           <p className="mt-5 text-body-lg text-ink-muted">
-            Conte sobre seu projeto pelo formulário abaixo — respondemos em até 4 horas úteis.
+            Responda 6 perguntinhas rápidas — respondemos em até 4 horas úteis, direto no seu WhatsApp.
             Se for urgente, fale direto no WhatsApp.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10">
           <div>
-            <h2 className="text-headline text-ink mb-7">Conte sobre seu projeto</h2>
+            <h2 className="text-headline text-ink mb-7">Uma pergunta de cada vez</h2>
             <Suspense fallback={<div className="h-96 animate-pulse rounded-xl border border-hairline bg-surface-1" aria-label="Carregando formulário" />}>
-              <LeadForm />
+              <LeadFlow />
             </Suspense>
           </div>
 

@@ -2,7 +2,6 @@ import { AnimatedCounter } from '@/components/AnimatedCounter'
 import { yearsInBusiness } from '@/lib/constants'
 import { HeroBackdrop } from '@/components/HeroBackdrop'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
-import { Magnetic } from '@/components/Magnetic'
 
 const stats = [
   { to: yearsInBusiness(), decimals: 0, suffix: '', unit: 'anos', label: 'no mercado de TI brasileiro' },
@@ -32,6 +31,8 @@ export function Hero() {
       <div className="grain-overlay" aria-hidden="true" />
 
       <div className="container-content relative z-10">
+       <div className="lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
+        <div>
         {/* Eyebrow técnico — fade-in primeiro */}
         <div className="animate-enter">
           <span className="eyebrow">
@@ -39,7 +40,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            Boutique de Tecnologia · Atendimento nacional · Est. 2011
+            Boutique de tecnologia, desde 2011 — atendimento nacional
           </span>
         </div>
 
@@ -80,9 +81,8 @@ export function Hero() {
               <path d="M5 12h14M13 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </WhatsAppButton>
-          <Magnetic>
-            <a href="#solucoes" className="btn-secondary group">
-              Ver nossa abordagem
+          <a href="#solucoes" className="btn-secondary group">
+            Ver nossa abordagem
             <svg
               width="14"
               height="14"
@@ -96,8 +96,50 @@ export function Hero() {
               <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          </Magnetic>
         </div>
+
+        </div>
+
+        {/* Painel de operação — prova visual da primeira dobra no desktop
+            (frontend-design, ref. 111): o assunto da Icardcase é sistema em
+            produção cuidado de perto, então o hero mostra operação, não
+            decoração. Sem dado de cliente: só posicionamento já público.
+            Oculto abaixo de lg para manter o mobile como está. */}
+        <div className="relative mt-16 hidden lg:mt-0 lg:block animate-enter [animation-delay:180ms]" aria-hidden="true">
+          <div className="absolute -inset-8 rounded-[2rem] bg-accent/10 blur-3xl" />
+          <div className="relative overflow-hidden rounded-2xl border border-hairline bg-surface-1/80 shadow-2xl backdrop-blur">
+            <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+              <span className="text-sm font-medium text-ink">Operação Icardcase</span>
+              <span className="flex items-center gap-2 text-xs text-ink-muted">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
+                em produção
+              </span>
+            </div>
+            <ul className="divide-y divide-hairline">
+              {[
+                ['Sistemas sob medida', 'web e mobile, em uso todo dia'],
+                ['Infraestrutura monitorada', 'servidores, redes e cloud híbrida'],
+                ['Segurança e backup', 'camadas aplicadas, conformidade LGPD'],
+                ['Atendimento direto', 'com o CEO, sem call center'],
+              ].map(([title, desc]) => (
+                <li key={title} className="flex items-start gap-4 px-6 py-5">
+                  <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-accent" />
+                  <span>
+                    <span className="block text-[0.95rem] font-medium text-ink">{title}</span>
+                    <span className="mt-0.5 block text-sm text-ink-muted">{desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="border-t border-hairline bg-canvas/60 px-6 py-4 text-sm text-ink-muted">
+              Resposta em até <span className="font-medium text-ink">4 horas úteis</span> — direto no seu WhatsApp.
+            </div>
+          </div>
+        </div>
+       </div>
 
         {/* Stats bar — Linear-style com hairline + mono labels */}
         <div className="mt-24 border-t border-hairline pt-10 animate-enter [animation-delay:220ms]">

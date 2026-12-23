@@ -48,7 +48,7 @@ export function Hero() {
             entrada: é o maior elemento da dobra e precisa pintar no 1º frame.
             Auditoria A3: gradient removido do 'conecta.' (competia com o accent
             do CTA e parecia link). Cursor pulsante no fim da frase mantido. */}
-        <h1 aria-label="Tecnologia que conecta. Soluções que transformam." className="mt-8 max-w-[18ch] text-display-xl text-ink">
+        <h1 aria-label="Tecnologia que conecta. Soluções que transformam." className="mt-8 max-w-[18ch] text-display-xl text-ink lg:max-w-none lg:text-[4.4rem] lg:leading-[1.02]">
           <span className="block">Tecnologia que</span>
           <span className="block">conecta.</span>
           <span className="block text-ink">
